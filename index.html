@@ -1,0 +1,155 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Miras Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<style>
+/* Link-in-bio hub: one centered column, burgundy and gold taken from the Miras Report crest */
+:root{
+  --bg:#2a070c; --bg-top:#6b1220; --panel:rgba(255,255,255,.06); --line:rgba(217,179,108,.55);
+  --gold:#e6c27a; --gold-deep:#d4a95a; --cream:#fbf3e6; --muted:#e0c9b4; --ink:#4a0a12;
+  --display:'Lora',Georgia,'Times New Roman',serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0; font-family:var(--body); color:var(--cream); background:var(--bg);
+  background-image:radial-gradient(900px 520px at 50% 0%,var(--bg-top) 0%,rgba(107,18,32,0) 70%);
+  background-repeat:no-repeat;
+  padding-block:40px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.lang{align-self:flex-end;display:flex;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 13px var(--body);letter-spacing:.06em;color:var(--muted);background:none;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 10px}
+.crest{width:104px;height:104px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(217,179,108,.18);
+  display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#8a1a28,#3d0710);font:italic 700 56px var(--display);color:var(--gold)}
+h1{margin:6px 0 0;font:italic 700 38px/1.1 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.tag{margin:0;color:var(--muted);font-size:15px;line-height:1.45;text-wrap:balance}
+.eyebrow{font:600 11px var(--body);letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+a.btn,button.acc{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:0 22px;
+  border-radius:18px;font:600 17px var(--body);text-decoration:none;cursor:pointer;text-align:left}
+a.primary{background:linear-gradient(180deg,#f0d28f,var(--gold-deep));color:var(--ink);border:0;box-shadow:0 6px 0 #8f6a2c,0 16px 28px rgba(0,0,0,.35);margin-bottom:8px}
+a.primary:active{transform:translateY(3px);box-shadow:0 3px 0 #8f6a2c,0 10px 18px rgba(0,0,0,.35)}
+a.ghost{background:var(--panel);color:var(--cream);border:1.5px solid var(--line)}
+a.ghost small{color:var(--muted);font-weight:500;font-size:14px}
+.arrow{font-size:20px;flex:none}
+details{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:0 22px;
+  font:600 17px var(--body);cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .chev{flex:none;width:10px;height:10px;border-right:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(45deg);transition:transform .2s}
+details[open] summary .chev{transform:rotate(-135deg)}
+.body{padding:2px 22px 22px;display:flex;flex-direction:column;gap:14px}
+.svc h3{margin:0;font:700 19px var(--display);color:var(--cream)}
+.svc p{margin:3px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.price{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;padding-bottom:12px;border-bottom:1px dotted var(--line)}
+.price:last-of-type{border-bottom:0;padding-bottom:0}
+.price b{font:700 19px var(--display)}
+.price span{grid-column:1;font-size:13px;color:var(--muted)}
+.price em{grid-row:1 / span 2;grid-column:2;font:italic 700 20px var(--display);color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+ol li{display:flex;gap:14px;align-items:center;font-size:16px;line-height:1.4}
+ol li::before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:italic 700 17px var(--display);color:var(--gold)}
+footer{text-align:center;margin-top:10px;font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<main class="wrap">
+  <div class="lang" role="group" aria-label="Language">
+    <button id="l-ru" type="button" aria-pressed="true">RU</button>
+    <button id="l-kk" type="button" aria-pressed="false">ҚАЗ</button>
+  </div>
+
+  <header class="head">
+    <div class="crest" aria-hidden="true">M</div>
+    <div class="eyebrow">Miras Report</div>
+    <h1 data-t="h1">Учебная поддержка студентов</h1>
+    <p class="tag" data-t="tag">Оформление, презентации, консультации. Қазақша и по-русски.</p>
+  </header>
+
+  <a class="btn primary" href="https://t.me/miras_report" target="_blank" rel="noopener">
+    <span data-t="tg">Написать в Telegram</span><span class="arrow">→</span>
+  </a>
+  <a class="btn ghost" href="https://www.instagram.com/miras.report" target="_blank" rel="noopener">
+    <span>Instagram <small>@miras.report</small></span><span class="arrow">→</span>
+  </a>
+
+  <details id="d-svc">
+    <summary><span data-t="s1">Услуги</span><i class="chev"></i></summary>
+    <div class="body">
+      <div class="svc"><h3 data-t="a1">Оформление работ</h3><p data-t="a1d">Титульный лист, оглавление, список литературы, приведение к методичке.</p></div>
+      <div class="svc"><h3 data-t="a2">Презентации</h3><p data-t="a2d">Структура слайдов, единый стиль, схемы, таблицы, тезисы.</p></div>
+      <div class="svc"><h3 data-t="a3">Консультации</h3><p data-t="a3d">Выбор темы, план, разбор замечаний, ответы на вопросы.</p></div>
+      <div class="svc"><h3 data-t="a4">Курсовые и отчёты</h3><p data-t="a4d">План и структура, редактура, проверка оформления, подготовка к защите.</p></div>
+      <div class="svc"><h3 data-t="a5">Дипломы и проекты</h3><p data-t="a5d">Структура глав, редактура, оформление по требованиям вуза, подготовка к защите.</p></div>
+    </div>
+  </details>
+
+  <details id="d-price">
+    <summary><span data-t="s2">Консультации и цены</span><i class="chev"></i></summary>
+    <div class="body">
+      <div class="price"><b data-t="p1">Курсовая</b><span data-t="m20">20 мин</span><em>5 000 ₸</em></div>
+      <div class="price"><b data-t="p2">Дипломная</b><span data-t="m3040">30–40 мин</span><em data-t="p2p">10–25 тыс ₸</em></div>
+      <div class="price"><b data-t="p3">Отчёты</b><span data-t="m10a">10 мин</span><em>3 000 ₸</em></div>
+      <div class="price"><b data-t="p4">Рефераты, презентации</b><span data-t="m10b">10 мин</span><em data-t="p4p">1–2 тыс ₸</em></div>
+      <p class="note" data-t="pn">Стоимость консультации по вашей работе. Подробности в Telegram.</p>
+    </div>
+  </details>
+
+  <details id="d-how">
+    <summary><span data-t="s3">Как записаться</span><i class="chev"></i></summary>
+    <div class="body">
+      <ol>
+        <li data-t="h1s">Пишете задачу в Telegram</li>
+        <li data-t="h2s">Обсуждаем детали и стоимость</li>
+        <li data-t="h3s">Договариваемся о времени</li>
+      </ol>
+    </div>
+  </details>
+
+  <footer>Miras Report</footer>
+</main>
+
+<script>
+var T={
+ ru:{h1:"Учебная поддержка студентов",tag:"Оформление, презентации, консультации. Қазақша и по-русски.",tg:"Написать в Telegram",
+  s1:"Услуги",a1:"Оформление работ",a1d:"Титульный лист, оглавление, список литературы, приведение к методичке.",
+  a2:"Презентации",a2d:"Структура слайдов, единый стиль, схемы, таблицы, тезисы.",
+  a3:"Консультации",a3d:"Выбор темы, план, разбор замечаний, ответы на вопросы.",
+  a4:"Курсовые и отчёты",a4d:"План и структура, редактура, проверка оформления, подготовка к защите.",
+  a5:"Дипломы и проекты",a5d:"Структура глав, редактура, оформление по требованиям вуза, подготовка к защите.",
+  s2:"Консультации и цены",p1:"Курсовая",m20:"20 мин",p2:"Дипломная",m3040:"30–40 мин",p2p:"10–25 тыс ₸",p3:"Отчёты",m10a:"10 мин",
+  p4:"Рефераты, презентации",m10b:"10 мин",p4p:"1–2 тыс ₸",pn:"Стоимость консультации по вашей работе. Подробности в Telegram.",
+  s3:"Как записаться",h1s:"Пишете задачу в Telegram",h2s:"Обсуждаем детали и стоимость",h3s:"Договариваемся о времени"},
+ kk:{h1:"Студенттерге оқу қолдауы",tag:"Рәсімдеу, презентация, консультация. Қазақша да, орысша да.",tg:"Telegram-ға жазу",
+  s1:"Қызметтер",a1:"Жұмысты рәсімдеу",a1d:"Титул беті, мазмұны, әдебиеттер тізімі, әдістемелік нұсқауға сәйкестендіру.",
+  a2:"Презентациялар",a2d:"Слайд құрылымы, бірыңғай стиль, сызбалар, кестелер, тезистер.",
+  a3:"Консультациялар",a3d:"Тақырып таңдау, жоспар, ескертулерді талдау, сұрақтарға жауап.",
+  a4:"Курстық жұмыс және есептер",a4d:"Жоспар мен құрылым, редакциялау, рәсімдеуді тексеру, қорғауға дайындық.",
+  a5:"Дипломдар және жобалар",a5d:"Тарау құрылымы, редакциялау, жоғары оқу орнының талабына сай рәсімдеу, қорғауға дайындық.",
+  s2:"Консультациялар және бағалар",p1:"Курстық жұмыс",m20:"20 мин",p2:"Дипломдық жұмыс",m3040:"30–40 мин",p2p:"10–25 мың ₸",p3:"Есептер",m10a:"10 мин",
+  p4:"Рефераттар, презентациялар",m10b:"10 мин",p4p:"1–2 мың ₸",pn:"Жұмысыңыз бойынша консультация құны. Толығырақ Telegram-да.",
+  s3:"Қалай жазылуға болады",h1s:"Telegram-ға тапсырманы жазасыз",h2s:"Бөлшектер мен құнын талқылаймыз",h3s:"Уақытты келісеміз"}
+};
+function setLang(l){
+  document.documentElement.lang=l==="kk"?"kk":"ru";
+  document.querySelectorAll("[data-t]").forEach(function(el){var v=T[l][el.getAttribute("data-t")];if(v)el.textContent=v;});
+  document.getElementById("l-ru").setAttribute("aria-pressed",l==="ru");
+  document.getElementById("l-kk").setAttribute("aria-pressed",l==="kk");
+  try{localStorage.setItem("mr-lang",l);}catch(e){}
+}
+document.getElementById("l-ru").onclick=function(){setLang("ru")};
+document.getElementById("l-kk").onclick=function(){setLang("kk")};
+var saved="ru";try{saved=localStorage.getItem("mr-lang")||"ru";}catch(e){}
+setLang(saved==="kk"?"kk":"ru");
+document.getElementById("d-svc").open=true;
+</script>
+
+</body></html>
